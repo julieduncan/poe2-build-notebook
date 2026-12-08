@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wraeclast Build Notebook</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#182322;color:#f2eddf;font:17px system-ui}main{max-width:1300px;margin:auto;padding:24px}h1{font:36px Georgia}nav,section{margin:16px 0}button,input,textarea{font:inherit;padding:8px;border-radius:5px}button{cursor:pointer}a{color:#eaca90}iframe{width:100%;height:65vh;background:white;border:1px solid #89988c}textarea{display:block;width:100%;min-height:85px;margin-top:6px}label{display:block;margin:12px 0}</style>
+<main><h1>Wraeclast Build Notebook</h1><nav><button data-view="preview">1.0 preview tree</button> <button data-view="reference">0.5 build reference</button> <a id="source" target="_blank" rel="noopener">Open full planner ?</a></nav><p id="status"></p><iframe id="planner" title="Interactive passive tree and build planner"></iframe>
+<section><h2>My build</h2><label>Build name <input id="buildName"></label><label>Skills, gear and route notes<textarea id="notes"></textarea></label><label>Attach Solskar's exported route JSON <input type="file" id="route" accept=".json"></label><p id="saved" role="status"></p><button id="download">Download build</button></section></main>
+<script>
+const views={preview:['https://solskar.github.io/poe2-community-tree-atlas/?view=planner','Solskar's 1.0 community preview. Class starts and jewel sockets are provisional.'],reference:['https://poe.rajtik.com/build-planner','Rajtik's historical build reference. Check the patch shown in its footer.']};
+function show(key){const [url,message]=views[key];planner.src=url;source.href=url;statusText.textContent=message}
+const statusText=document.querySelector('#status');
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>show(b.dataset.view));
+const key='wraeclast-notebook-v1';let model=JSON.parse(localStorage.getItem(key)||'{}');
+buildName.value=model.name||'';notes.value=model.notes||'';
+function save(){model.name=buildName.value;model.notes=notes.value;localStorage.setItem(key,JSON.stringify(model));saved.textContent=model.route?'Saved with attached route.':'Notes saved on this browser.'}
+buildName.oninput=notes.oninput=save;
+route.onchange=async()=>{try{model.route=JSON.parse(await route.files[0].text());save()}catch{saved.textContent='Could not read route JSON.'}};
+download.onclick=()=>{save();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(model,null,2)],{type:'application/json'}));a.download='poe2-build.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+show('preview');
+</script></html>
+
