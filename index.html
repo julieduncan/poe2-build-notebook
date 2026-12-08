@@ -3,7 +3,7 @@
 <main><h1>Wraeclast Build Notebook</h1><nav><button data-view="preview">1.0 preview tree</button> <button data-view="reference">0.5 build reference</button> <a id="source" target="_blank" rel="noopener">Open full planner ?</a></nav><p id="status"></p><iframe id="planner" title="Interactive passive tree and build planner"></iframe>
 <section><h2>My build</h2><label>Build name <input id="buildName"></label><label>Skills, gear and route notes<textarea id="notes"></textarea></label><label>Attach Solskar's exported route JSON <input type="file" id="route" accept=".json"></label><p id="saved" role="status"></p><button id="download">Download build</button></section></main>
 <script>
-const views={preview:['https://solskar.github.io/poe2-community-tree-atlas/?view=planner','Solskar's 1.0 community preview. Class starts and jewel sockets are provisional.'],reference:['https://poe.rajtik.com/build-planner','Rajtik's historical build reference. Check the patch shown in its footer.']};
+const views={preview:['https://solskar.github.io/poe2-community-tree-atlas/?view=planner','Solskar 1.0 community preview. Class starts and jewel sockets are provisional.'],reference:['https://poe.rajtik.com/build-planner','Rajtik historical build reference. Check the patch shown in its footer.']};
 function show(key){const [url,message]=views[key];planner.src=url;source.href=url;statusText.textContent=message}
 const statusText=document.querySelector('#status');
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>show(b.dataset.view));
